@@ -107,6 +107,7 @@ ShareShelf/
 |   |   |   |-- react.svg
 |   |   |   `-- vite.svg
 |   |   |-- context/
+|   |   |   |-- auth.js
 |   |   |   `-- AuthContext.jsx
 |   |   |-- pages/
 |   |   |   |-- Home.jsx
@@ -326,75 +327,34 @@ Supported request statuses are `Pending`, `Approved`, `Rejected`, `Borrowed`, `R
 
 ## Manual Testing
 
-No automated test suite is configured in the repository. The backend `npm test` script is currently a placeholder, and the frontend has no test script or test suite.
+The following application workflows were manually tested:
 
-### Source Reviews Completed
+### Completed Tests
 
-The following reviews were completed without claiming a runtime test pass:
+- [x] Register and log in with valid user accounts.
+- [x] Create items and browse available items.
+- [x] Search items and apply category filters.
+- [x] Submit borrowing requests with valid dates.
+- [x] Approve a Pending request as the item owner.
+- [x] Mark approved requests as Borrowed.
+- [x] Mark borrowed requests as Returned.
+- [x] Verify the returned status from the borrower's account.
+- [x] Reject invalid item submissions and display validation feedback.
+- [x] Redirect unauthenticated users from protected frontend routes to Login.
 
-- Reviewed registration, login, item, frontend route, borrow request, and ownership code.
-- Reviewed server routes and Mongoose schemas.
-- Reviewed item and request population projections.
-- Verified the privacy implementation: item owner and request participant email fields are excluded from the inspected item-list, item-detail, and request-history population queries.
-- Verified populated borrower and owner `_id` values remain available to `MyRequests.jsx`.
-- Confirmed login and registration response code was left unchanged.
+### Additional Tests Pending
 
-### Manual Tests Still Pending
-
-Before submission, perform these runtime tests:
-
-### Accounts
-
-- [ ] Register with valid details.
-- [ ] Reject duplicate email addresses.
-- [ ] Reject missing fields and invalid passwords.
-- [ ] Login with valid credentials.
-- [ ] Reject invalid credentials.
-- [ ] Logout and verify protected routes redirect to Login.
-- [ ] Refresh after login and verify session behavior.
-- [ ] Use a malformed or expired token and verify protected API calls fail securely.
-
-### Items
-
-- [ ] Create an item with every required field.
-- [ ] Reject whitespace-only or missing required fields.
-- [ ] Reject invalid categories or conditions through API calls.
-- [ ] Confirm the item appears in the available-item list.
-- [ ] Open item details and verify owner name and item information.
-- [ ] Confirm item owner email addresses are not returned.
-
-### Search and Filters
-
-- [ ] Search by title and description text.
-- [ ] Test mixed-case searches.
-- [ ] Filter by every supported category.
-- [ ] Combine category and search filters.
-- [ ] Test no-match and empty-list states.
-
-### Borrow Requests
-
-- [ ] Submit a request with valid future dates.
-- [ ] Reject missing, past, equal, or reversed dates.
-- [ ] Reject requests for the user's own item.
-- [ ] Reject requests for unavailable items.
-- [ ] Confirm overlapping Approved or Borrowed requests are detected.
-
-### Request Status
-
-- [ ] Approve a Pending request as the item owner.
+- [ ] Reject duplicate email registrations and invalid login credentials.
+- [ ] Test missing, past, equal, and reversed borrowing dates.
+- [ ] Test requests for one's own item and unavailable items.
+- [ ] Test overlapping borrowing requests.
 - [ ] Reject a Pending request as the item owner.
-- [ ] Prevent a borrower or unrelated user from approving or rejecting.
-- [ ] Mark an Approved request as Borrowed.
-- [ ] Mark a Borrowed request as Returned.
-- [ ] Verify invalid status transitions are rejected.
+- [ ] Verify unauthorized users cannot perform owner-only actions.
+- [ ] Test malformed IDs, invalid status values, and expired tokens.
+- [ ] Test empty search results and combined search/category filters.
+- [ ] Verify API error responses and security edge cases.
 
-### Security and Error Handling
-
-- [ ] Call protected endpoints without a token.
-- [ ] Use another user's request ID for owner actions.
-- [ ] Submit malformed ObjectIds and invalid status values.
-- [ ] Confirm 400, 401, 403, 404, and 409 responses are displayed appropriately.
-- [ ] Verify API responses do not expose passwords or database errors.
+No automated backend or frontend test suite is configured. The backend `npm test` script is currently a placeholder.
 
 ## Known Limitations
 
@@ -446,7 +406,6 @@ CodeZero reviews and changes performed during this project session include:
 - Add backend integration tests and frontend component/end-to-end tests.
 - Replace the placeholder root package setup or add workspace scripts for starting both applications.
 - Add `.env.example` files without real values.
-- Replace the generated client README with project-specific documentation.
 
 ## Application Screenshots
 
