@@ -447,3 +447,23 @@ CodeZero reviews and changes performed during this project session include:
 - Replace the placeholder root package setup or add workspace scripts for starting both applications.
 - Add `.env.example` files without real values.
 - Replace the generated client README with project-specific documentation.
+
+## Application Screenshots
+
+### Home Page
+![ShareShelf Home Page](screenshots/home.png)
+
+### Login Page
+![ShareShelf Login Page](screenshots/login.png)
+
+### Registration Page
+![ShareShelf Registration Page](screenshots/register.png)
+
+### Add Item Page
+![ShareShelf Add Item Page](screenshots/add-item.png)
+
+### Item Details Page
+![ShareShelf Item Details Page](screenshots/item-details.png)
+
+### My Requests Page
+![ShareShelf My Requests Page](screenshots/my-requests.png)
