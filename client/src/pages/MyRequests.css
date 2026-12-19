@@ -1,0 +1,255 @@
+
+.requests-page {
+    min-height: 100vh;
+    background: #f7f8f5;
+}
+
+.requests-navbar {
+    height: 75px;
+    padding: 0 8%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background: #ffffff;
+    border-bottom: 1px solid #e8ebe5;
+}
+
+.requests-brand,
+.back-home-link {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    text-decoration: none;
+    color: #244d32;
+    font-weight: 700;
+}
+
+.requests-brand {
+    font-size: 21px;
+}
+
+.back-home-link {
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.requests-container {
+    max-width: 1050px;
+    margin: 0 auto;
+    padding: 55px 25px;
+}
+
+.requests-heading {
+    margin-bottom: 35px;
+}
+
+.requests-label {
+    color: #53815d;
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 1.5px;
+}
+
+.requests-heading h1 {
+    margin: 10px 0;
+    color: #203c29;
+    font-size: 38px;
+}
+
+.requests-heading p {
+    color: #778078;
+    font-size: 15px;
+    line-height: 1.6;
+}
+
+.requests-list {
+    display: grid;
+    gap: 18px;
+}
+
+.request-card {
+    padding: 25px;
+    background: #ffffff;
+    border: 1px solid #e7ebe5;
+    border-radius: 14px;
+    box-shadow: 0 4px 15px rgba(30, 60, 35, 0.04);
+}
+
+.request-card-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 15px;
+}
+
+.request-role {
+    color: #78917c;
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 1px;
+}
+
+.request-card h2 {
+    margin: 8px 0 0;
+    color: #263c2c;
+    font-size: 21px;
+}
+
+.request-status {
+    padding: 7px 13px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: 700;
+    background: #f0f0f0;
+    color: #555555;
+}
+
+.request-status.pending {
+    background: #fff3d9;
+    color: #966400;
+}
+
+.request-status.approved {
+    background: #e4f4e7;
+    color: #28733a;
+}
+
+.request-status.rejected,
+.request-status.cancelled {
+    background: #fde8e7;
+    color: #b33a34;
+}
+
+.request-status.borrowed {
+    background: #e5edff;
+    color: #315b9c;
+}
+
+.request-status.returned {
+    background: #e7f3ef;
+    color: #28735c;
+}
+
+.request-info {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 12px;
+    margin: 25px 0;
+    padding: 18px;
+    background: #f8faf7;
+    border-radius: 10px;
+}
+
+.request-info p {
+    margin: 0;
+    color: #657067;
+    font-size: 13px;
+}
+
+.request-info strong {
+    color: #344b39;
+}
+
+.request-actions {
+    display: flex;
+    gap: 12px;
+}
+
+.request-actions button,
+.complete-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 7px;
+    padding: 11px 18px;
+    border: none;
+    border-radius: 8px;
+    font-size: 13px;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+.approve-button,
+.complete-button {
+    background: #2e6740;
+    color: white;
+}
+
+.reject-button {
+    background: #fff0ef;
+    color: #b43c35;
+}
+
+.request-actions button:disabled,
+.complete-button:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+.no-requests {
+    padding: 65px 20px;
+    text-align: center;
+    background: white;
+    border: 1px solid #e7ebe5;
+    border-radius: 14px;
+    color: #829084;
+}
+
+.no-requests h2 {
+    color: #294331;
+}
+
+.no-requests p {
+    max-width: 430px;
+    margin: 10px auto 22px;
+    line-height: 1.6;
+}
+
+.browse-link {
+    display: inline-block;
+    padding: 11px 20px;
+    background: #2e6740;
+    color: white;
+    text-decoration: none;
+    border-radius: 8px;
+    font-weight: 600;
+}
+
+.request-error {
+    padding: 12px;
+    background: #fff0ef;
+    color: #b43c35;
+    border-radius: 8px;
+}
+
+.request-message,
+.updating-message {
+    color: #718074;
+    font-size: 14px;
+}
+
+@media (max-width: 600px) {
+    .requests-navbar {
+        padding: 0 5%;
+    }
+
+    .requests-container {
+        padding: 35px 16px;
+    }
+
+    .requests-heading h1 {
+        font-size: 30px;
+    }
+
+    .request-card-top {
+        flex-direction: column;
+    }
+
+    .request-info {
+        grid-template-columns: 1fr;
+    }
+
+    .request-actions {
+        flex-wrap: wrap;
+    }
+}
