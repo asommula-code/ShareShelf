@@ -64,7 +64,7 @@ const getItems = async (req, res) => {
         }
 
         const items = await Item.find(filter)
-            .populate("owner", "name email location")
+            .populate("owner", "name")
             .sort({ createdAt: -1 });
 
         res.status(200).json({
@@ -83,7 +83,7 @@ const getItems = async (req, res) => {
 const getItemById = async (req, res) => {
     try {
         const item = await Item.findById(req.params.id)
-            .populate("owner", "name email location");
+            .populate("owner", "name");
 
         if (!item) {
             return res.status(404).json({

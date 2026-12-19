@@ -154,8 +154,8 @@ const getMyRequests = async (req, res) => {
             ]
         })
             .populate("item", "title category image")
-            .populate("borrower", "name email location")
-            .populate("owner", "name email location")
+            .populate("borrower", "name")
+            .populate("owner", "name")
             .sort({ createdAt: -1 });
 
         res.status(200).json({
