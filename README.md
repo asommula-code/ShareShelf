@@ -53,41 +53,22 @@ ShareShelf provides:
 
 ## Technology Stack
 
-### Frontend
+ShareShelf is built using the MERN stack.
 
-- Runtime dependencies:
-  - `@tailwindcss/vite`
-  - `axios`
-  - `lucide-react`
-  - `react`
-  - `react-dom`
-  - `react-router-dom`
-  - `recharts`
-  - `tailwindcss`
-- Development dependencies:
-  - `@eslint/js`
-  - `@types/react`
-  - `@types/react-dom`
-  - `@vitejs/plugin-react`
-  - `eslint`
-  - `eslint-plugin-react-hooks`
-  - `eslint-plugin-react-refresh`
-  - `globals`
-  - `vite`
-
-### Backend
-
-- Runtime dependencies:
-  - `bcryptjs`
-  - `cors`
-  - `dotenv`
-  - `express`
-  - `jsonwebtoken`
-  - `mongoose`
-- Development dependency:
-  - `nodemon`
-
-The root `package.json` is not an application workspace manifest. It currently contains only the `mongodb` package.
+| Layer | Technology | Purpose |
+|---|---|---|
+| Frontend | React.js | Builds the user interface and interactive pages |
+| Frontend tooling | Vite | Runs the development server and builds the frontend |
+| Routing | React Router | Handles navigation between application pages |
+| API communication | Axios | Sends requests from React to the backend |
+| Backend | Node.js | Runs the server-side application |
+| Backend framework | Express.js | Provides REST API endpoints |
+| Database | MongoDB Atlas | Stores user accounts, items, and borrowing requests |
+| ODM | Mongoose | Defines data models and communicates with MongoDB |
+| Authentication | JSON Web Token (JWT) | Handles authenticated API requests |
+| Password security | bcryptjs | Hashes passwords before storing them |
+| Code quality | ESLint | Checks frontend code for common issues |
+| AI development tool | Code0 | Assisted with code reviews, debugging, and documentation |
 
 ## Project Folder Structure
 
@@ -377,19 +358,50 @@ No automated backend or frontend test suite is configured. The backend `npm test
 
 ## CodeZero Activities
 
-CodeZero reviews and changes performed during this project session include:
 
-- Reviewed item creation, filtering, error handling, and security in `itemController.js`.
-- Reviewed the borrow request controller, schema, routes, and status transitions.
-- Reviewed frontend form validation, loading states, authentication, and request flows.
-- Created a manual submission-test checklist.
-- Reviewed README and project structure accuracy.
-- Added a privacy improvement to item and borrow request population queries:
-  - Item list and item detail responses now populate only `owner.name`.
-  - Request history responses now populate only `borrower.name` and `owner.name`.
-  - Populated `_id` values remain available for ownership checks in `MyRequests.jsx`.
-  - Login and registration responses were not changed.
-- No application code beyond those population projections was modified for the privacy review.
+## AI Development Experience – Code0
+
+Code0 was used during the development of ShareShelf to assist with code understanding, code reviews, debugging, security improvements, and documentation.
+
+The following five activities describe how Code0 contributed to the development process and how the suggested changes were independently reviewed and verified.
+
+### 1. Backend Code Review
+
+- **Task:** Reviewed `itemController.js` for input validation, error handling, search and category filtering, security concerns, and code quality.
+- **How Code0 helped:** Identified potential issues such as weak input validation, invalid category handling, raw regular expressions, and missing security protections.
+- **Independent verification:** Reviewed the existing controller logic and checked the suggested findings against the actual implementation.
+- **Outcome:** Identified backend improvements and areas requiring additional validation and security checks.
+
+### 2. Borrowing Workflow Review
+
+- **Task:** Reviewed the borrowing request workflow, including date validation, authorization, reservation conflicts, and request status transitions.
+- **How Code0 helped:** Analyzed the request creation and status update logic and highlighted possible edge cases, including overlapping reservations and concurrent requests.
+- **Independent verification:** Checked the controller logic, model status values, and owner authorization conditions.
+- **Outcome:** Improved understanding of the borrowing lifecycle and documented limitations and additional test cases.
+
+### 3. Frontend Code Review
+
+- **Task:** Reviewed frontend forms, authentication handling, API interactions, and user input validation.
+- **How Code0 helped:** Identified potential issues involving empty inputs, date handling, stale authentication data, and error feedback.
+- **Independent verification:** Reviewed the relevant React components, context, and API service implementation.
+- **Outcome:** Identified frontend validation and reliability improvements.
+
+### 4. User Data Privacy Improvement
+
+- **Task:** Investigated unnecessary exposure of user information in item and borrowing request API responses.
+- **How Code0 helped:** Identified that API responses included user email and location details even when the frontend only required the user's name and ID.
+- **Independent verification:** Checked the affected controller queries and reviewed the final Git diff to confirm that only the required user fields were populated.
+- **Outcome:** Updated the backend population queries to return only user names, reducing unnecessary exposure of personal information. The changes were committed and pushed to GitHub.
+
+### 5. Testing and Project Documentation
+
+- **Task:** Prepared a manual testing checklist and reviewed the project README.
+- **How Code0 helped:** Assisted with identifying important test scenarios, checking documentation accuracy, and organizing project setup instructions, API details, architecture, and known limitations.
+- **Independent verification:** Manually tested the major application workflows, checked API health endpoints, ran frontend ESLint and production build commands, and reviewed the README against the actual project files.
+- **Outcome:** Improved project documentation and created a clear distinction between completed manual tests and pending test cases.
+
+Code0 was used as a development assistant. Its suggestions were reviewed against the actual code, and implementation changes were checked before being committed.
+
 
 ## Future Improvements
 
