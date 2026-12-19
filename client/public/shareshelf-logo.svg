@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg"
+     width="420"
+     height="100"
+     viewBox="0 0 420 100"
+     role="img"
+     aria-labelledby="logo-title">
+  <title id="logo-title">ShareShelf</title>
+  <text x="0"
+        y="72"
+        font-family="Nunito, Nunito Sans, Avenir Next Rounded, Avenir, Montserrat, Trebuchet MS, sans-serif"
+        font-size="68"
+        font-weight="900"
+        letter-spacing="-2">
+    <tspan fill="#292820">Share</tspan><tspan fill="#A65F45">Shelf</tspan>
+  </text>
+</svg>

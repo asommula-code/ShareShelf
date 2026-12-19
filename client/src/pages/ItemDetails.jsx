@@ -71,25 +71,56 @@ function ItemDetails() {
     };
 
     if (loading) {
-        return <div className="details-status">Loading item...</div>;
+        return (
+            <div className="details-page">
+                <header className="creation-nav">
+                    <Link to="/" className="creation-brand" aria-label="ShareShelf home">
+                        <img src="/shareshelf-logo.svg" alt="ShareShelf" />
+                    </Link>
+                </header>
+                <div className="details-status">Finding this good thing...</div>
+            </div>
+        );
     }
 
     if (error && !item) {
-        return <div className="details-status">{error}</div>;
+        return (
+            <div className="details-page">
+                <header className="creation-nav">
+                    <Link to="/" className="creation-brand" aria-label="ShareShelf home">
+                        <img src="/shareshelf-logo.svg" alt="ShareShelf" />
+                    </Link>
+                </header>
+                <div className="details-status" role="alert">{error}</div>
+            </div>
+        );
     }
 
     if (!item) {
-        return <div className="details-status">Item not found.</div>;
+        return (
+            <div className="details-page">
+                <header className="creation-nav">
+                    <Link to="/" className="creation-brand" aria-label="ShareShelf home">
+                        <img src="/shareshelf-logo.svg" alt="ShareShelf" />
+                    </Link>
+                </header>
+                <div className="details-status">Item not found.</div>
+            </div>
+        );
     }
 
     return (
         <div className="details-page">
-            <div className="details-container">
-                <Link to="/" className="back-link">
-                    <ArrowLeft size={18} />
-                    Back to home
+            <header className="creation-nav">
+                <Link to="/" className="creation-brand" aria-label="ShareShelf home">
+                    <img src="/shareshelf-logo.svg" alt="ShareShelf" />
                 </Link>
+                <Link to="/" className="back-link">
+                    <ArrowLeft size={16} /> Back to the shelf
+                </Link>
+            </header>
 
+            <main className="details-container">
                 <div className="details-card">
                     <div className="details-image">
                         {item.image ? (
@@ -111,7 +142,7 @@ function ItemDetails() {
                         </p>
 
                         <div className="details-info">
-                            <p>Condition: <strong>{item.condition}</strong></p>
+                            <p><Package size={16} /> Condition: <strong>{item.condition}</strong></p>
                             <p>
                                 <MapPin size={16} />
                                 {item.location}
@@ -126,18 +157,19 @@ function ItemDetails() {
                             <p>Select the dates you need this item.</p>
 
                             {message && (
-                                <div className="success-message">
+                                <div className="success-message" role="status">
                                     {message}
                                 </div>
                             )}
 
                             {error && (
-                                <div className="error-message">{error}</div>
+                                <div className="error-message" role="alert">{error}</div>
                             )}
 
                             <form onSubmit={handleRequest}>
-                                <label>Start date</label>
+                                <label htmlFor="request-start-date">Start date</label>
                                 <input
+                                    id="request-start-date"
                                     type="date"
                                     value={startDate}
                                     min={new Date().toLocaleDateString("en-CA")}
@@ -145,8 +177,9 @@ function ItemDetails() {
                                     required
                                 />
 
-                                <label>End date</label>
+                                <label htmlFor="request-end-date">End date</label>
                                 <input
+                                    id="request-end-date"
                                     type="date"
                                     value={endDate}
                                     min={startDate || new Date().toLocaleDateString("en-CA")}
@@ -159,14 +192,14 @@ function ItemDetails() {
                                     disabled={submitting}
                                 >
                                     {submitting
-                                        ? "Sending request..."
-                                        : "Send Borrow Request"}
+                                        ? "Sending your request..."
+                                        : "Request to borrow"}
                                 </button>
                             </form>
                         </div>
                     </div>
                 </div>
-            </div>
+            </main>
         </div>
     );
 }

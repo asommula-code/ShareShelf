@@ -1,9 +1,9 @@
 
 import { useCallback, useEffect, useState } from "react";
 import { Link } from "react-router-dom";
-import { ArrowLeft, Package, Check, X, RefreshCw } from "lucide-react";
+import { ArrowLeft, Package, Check, X, RefreshCw, ArrowUpRight } from "lucide-react";
 import api from "../services/api";
-import { useAuth } from "../context/AuthContext";
+import { useAuth } from "../context/auth";
 import "./MyRequests.css";
 
 function MyRequests() {
@@ -17,24 +17,37 @@ function MyRequests() {
     const currentUserId = String(user?.id || user?._id || "");
 
     const fetchRequests = useCallback(async () => {
-        try {
-            setLoading(true);
-            setError("");
-
-            const response = await api.get("/requests/my");
-            setRequests(response.data.requests || []);
-        } catch (err) {
-            setError(
-                err.response?.data?.message ||
-                "Unable to load requests."
-            );
-        } finally {
-            setLoading(false);
-        }
+        const response = await api.get("/requests/my");
+        return response.data.requests || [];
     }, []);
 
     useEffect(() => {
-        fetchRequests();
+        let ignore = false;
+
+        const loadRequests = async () => {
+            try {
+                const nextRequests = await fetchRequests();
+                if (!ignore) {
+                    setRequests(nextRequests);
+                }
+            } catch (err) {
+                if (!ignore) {
+                    setError(
+                        err.response?.data?.message ||
+                        "Unable to load requests."
+                    );
+                }
+            } finally {
+                if (!ignore) {
+                    setLoading(false);
+                }
+            }
+        };
+
+        loadRequests();
+        return () => {
+            ignore = true;
+        };
     }, [fetchRequests]);
 
     const updateRequest = async (requestId, action, value) => {
@@ -50,7 +63,18 @@ function MyRequests() {
                 await api.patch(`/requests/${requestId}/${action}`);
             }
 
-            await fetchRequests();
+            setLoading(true);
+            try {
+                const nextRequests = await fetchRequests();
+                setRequests(nextRequests);
+            } catch (err) {
+                setError(
+                    err.response?.data?.message ||
+                    "Unable to load requests."
+                );
+            } finally {
+                setLoading(false);
+            }
         } catch (err) {
             setError(
                 err.response?.data?.message ||
@@ -64,43 +88,43 @@ function MyRequests() {
     return (
         <div className="requests-page">
             <header className="requests-navbar">
-                <Link to="/" className="requests-brand">
-                    <Package size={25} />
-                    ShareShelf
+                <Link to="/" className="requests-brand" aria-label="ShareShelf home">
+                    <img src="/shareshelf-logo.svg" alt="ShareShelf" />
                 </Link>
 
                 <Link to="/" className="back-home-link">
                     <ArrowLeft size={17} />
-                    Back to Home
+                    Back to the shelf
                 </Link>
             </header>
 
             <main className="requests-container">
                 <div className="requests-heading">
-                    <span className="requests-label">YOUR ACTIVITY</span>
-                    <h1>My Requests</h1>
+                    <span className="requests-label">A LITTLE GIVE AND TAKE</span>
+                    <h1>Your requests,<br /><em>all in one place.</em></h1>
                     <p>
                         Track the items you want to borrow and manage requests
                         for items you have shared.
                     </p>
                 </div>
 
-                {error && <p className="request-error">{error}</p>}
+                {error && <p className="request-error" role="alert">{error}</p>}
 
                 {loading ? (
                     <p className="request-message">
-                        Loading your requests...
+                        Gathering your requests...
                     </p>
                 ) : requests.length === 0 ? (
                     <div className="no-requests">
-                        <Package size={45} />
-                        <h2>No requests yet</h2>
+                        <span className="no-requests-icon"><Package size={29} strokeWidth={1.4} /></span>
+                        <span className="requests-label">YOUR SHELF IS QUIET</span>
+                        <h2>No requests just yet.</h2>
                         <p>
                             When you request an item or someone requests one
                             of yours, it will appear here.
                         </p>
                         <Link to="/" className="browse-link">
-                            Explore items
+                            Explore the shelf <ArrowUpRight size={16} />
                         </Link>
                     </div>
                 ) : (
@@ -137,6 +161,7 @@ function MyRequests() {
 
                                         <span
                                             className={`request-status ${request.status.toLowerCase()}`}
+                                            role="status"
                                         >
                                             {request.status}
                                         </span>
@@ -238,7 +263,7 @@ function MyRequests() {
                                         )}
 
                                     {isUpdating && (
-                                        <p className="updating-message">
+                                        <p className="updating-message" role="status">
                                             Updating request...
                                         </p>
                                     )}

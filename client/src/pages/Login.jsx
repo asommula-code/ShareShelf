@@ -1,7 +1,8 @@
 
 import { useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
-import { useAuth } from "../context/AuthContext";
+import { useAuth } from "../context/auth";
+import "./Auth.css";
 
 function Login() {
     const [email, setEmail] = useState("");
@@ -31,38 +32,57 @@ function Login() {
 
     return (
         <div className="auth-page">
-            <form className="auth-card" onSubmit={handleSubmit}>
-                <h1>Welcome back!</h1>
-                <p>Log in to continue sharing with your community.</p>
+            <div className="auth-layout">
+                <aside className="auth-aside">
+                    <Link to="/login" className="auth-brand" aria-label="ShareShelf">
+                        <img src="/shareshelf-logo.svg" alt="ShareShelf" />
+                    </Link>
+                    <div className="auth-aside-copy">
+                        <span className="auth-eyebrow">A LITTLE MORE SHARING</span>
+                        <h2>Good things<br />are better shared.</h2>
+                        <p>Find the useful things already close to home.</p>
+                    </div>
+                    <span className="auth-aside-note">Made for your community.</span>
+                </aside>
 
-                {error && <div className="error-message">{error}</div>}
+                <form className="auth-card" onSubmit={handleSubmit}>
+                    <span className="auth-eyebrow">WELCOME BACK</span>
+                    <h1>Good to see you.</h1>
+                    <p className="auth-intro">Log in to continue sharing with your community.</p>
 
-                <label>Email address</label>
-                <input
-                    type="email"
-                    value={email}
-                    onChange={(e) => setEmail(e.target.value)}
-                    placeholder="Enter your email"
-                    required
-                />
+                    {error && <div className="error-message">{error}</div>}
 
-                <label>Password</label>
-                <input
-                    type="password"
-                    value={password}
-                    onChange={(e) => setPassword(e.target.value)}
-                    placeholder="Enter your password"
-                    required
-                />
+                    <label htmlFor="login-email">Email address</label>
+                    <input
+                        id="login-email"
+                        type="email"
+                        value={email}
+                        onChange={(e) => setEmail(e.target.value)}
+                        placeholder="you@example.com"
+                        autoComplete="email"
+                        required
+                    />
 
-                <button type="submit" disabled={loading}>
-                    {loading ? "Logging in..." : "Log In"}
-                </button>
+                    <label htmlFor="login-password">Password</label>
+                    <input
+                        id="login-password"
+                        type="password"
+                        value={password}
+                        onChange={(e) => setPassword(e.target.value)}
+                        placeholder="Enter your password"
+                        autoComplete="current-password"
+                        required
+                    />
 
-                <p className="auth-footer">
-                    Don't have an account? <Link to="/register">Sign up</Link>
-                </p>
-            </form>
+                    <button type="submit" disabled={loading}>
+                        {loading ? "Logging in..." : "Log In"}
+                    </button>
+
+                    <p className="auth-footer">
+                        New to ShareShelf? <Link to="/register">Create an account</Link>
+                    </p>
+                </form>
+            </div>
         </div>
     );
 }

@@ -1,7 +1,8 @@
 
 import { useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
-import { useAuth } from "../context/AuthContext";
+import { useAuth } from "../context/auth";
+import "./Auth.css";
 
 function Register() {
     const [formData, setFormData] = useState({
@@ -50,59 +51,82 @@ function Register() {
 
     return (
         <div className="auth-page">
-            <form className="auth-card" onSubmit={handleSubmit}>
-                <h1>Join ShareShelf</h1>
-                <p>Create an account and start sharing.</p>
+            <div className="auth-layout">
+                <aside className="auth-aside">
+                    <Link to="/login" className="auth-brand" aria-label="ShareShelf">
+                        <img src="/shareshelf-logo.svg" alt="ShareShelf" />
+                    </Link>
+                    <div className="auth-aside-copy">
+                        <span className="auth-eyebrow">SHARE WHAT YOU HAVE</span>
+                        <h2>Make room<br />for more good.</h2>
+                        <p>Pass useful things along and help your neighborhood thrive.</p>
+                    </div>
+                    <span className="auth-aside-note">Made for your community.</span>
+                </aside>
 
-                {error && <div className="error-message">{error}</div>}
+                <form className="auth-card" onSubmit={handleSubmit}>
+                    <span className="auth-eyebrow">JOIN YOUR COMMUNITY</span>
+                    <h1>Start sharing.</h1>
+                    <p className="auth-intro">Create your account to find and share useful things nearby.</p>
 
-                <label>Full name</label>
-                <input
-                    name="name"
-                    value={formData.name}
-                    onChange={handleChange}
-                    placeholder="Enter your name"
-                    required
-                />
+                    {error && <div className="error-message">{error}</div>}
 
-                <label>Email address</label>
-                <input
-                    type="email"
-                    name="email"
-                    value={formData.email}
-                    onChange={handleChange}
-                    placeholder="Enter your email"
-                    required
-                />
+                    <label htmlFor="register-name">Full name</label>
+                    <input
+                        id="register-name"
+                        name="name"
+                        value={formData.name}
+                        onChange={handleChange}
+                        placeholder="Your name"
+                        autoComplete="name"
+                        required
+                    />
 
-                <label>Password</label>
-                <input
-                    type="password"
-                    name="password"
-                    value={formData.password}
-                    onChange={handleChange}
-                    placeholder="At least 6 characters"
-                    minLength={6}
-                    required
-                />
+                    <label htmlFor="register-email">Email address</label>
+                    <input
+                        id="register-email"
+                        type="email"
+                        name="email"
+                        value={formData.email}
+                        onChange={handleChange}
+                        placeholder="you@example.com"
+                        autoComplete="email"
+                        required
+                    />
 
-                <label>Location / Community</label>
-                <input
-                    name="location"
-                    value={formData.location}
-                    onChange={handleChange}
-                    placeholder="Enter your city or area"
-                    required
-                />
+                    <label htmlFor="register-password">Password</label>
+                    <input
+                        id="register-password"
+                        type="password"
+                        name="password"
+                        value={formData.password}
+                        onChange={handleChange}
+                        placeholder="At least 6 characters"
+                        minLength={6}
+                        autoComplete="new-password"
+                        required
+                    />
 
-                <button type="submit" disabled={loading}>
-                    {loading ? "Creating account..." : "Create Account"}
-                </button>
+                    <label htmlFor="register-location">Location / Community</label>
+                    <input
+                        id="register-location"
+                        name="location"
+                        value={formData.location}
+                        onChange={handleChange}
+                        placeholder="City or neighborhood"
+                        autoComplete="address-level2"
+                        required
+                    />
 
-                <p className="auth-footer">
-                    Already have an account? <Link to="/login">Log in</Link>
-                </p>
-            </form>
+                    <button type="submit" disabled={loading}>
+                        {loading ? "Creating account..." : "Create Account"}
+                    </button>
+
+                    <p className="auth-footer">
+                        Already part of ShareShelf? <Link to="/login">Log in</Link>
+                    </p>
+                </form>
+            </div>
         </div>
     );
 }
